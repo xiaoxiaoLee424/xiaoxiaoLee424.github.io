@@ -32,8 +32,7 @@ const DATA = {
   /* 社交链接：icon 可选 github / gmail / x / instagram / scholar / link */
   links: [
     { icon: "github", label: "GitHub", url: "https://github.com/xiaoxiaoLee424" },
-    { icon: "x",      label: "X (Twitter)", url: "https://x.com/xiaoxiaoLee424" },
-    { icon: "link",   label: { zh: "华附论坛", en: "HSFZ BBS" }, url: "https://bbs.hsfz-bbs.cn" }
+    { icon: "x",      label: "X (Twitter)", url: "https://x.com/xiaoxiaoLee424" }
   ],
 
   heroBadge: { zh: "大模型安全 · 可信智能体 · 具身智能", en: "LLM Safety · Trustworthy Agents · Embodied Intelligence" },
@@ -41,14 +40,14 @@ const DATA = {
   /* ---------- 个人简介 ---------- */
   bio: {
     zh: [
-      '我是 <b>李文潇</b>，北京邮电大学计算机学院 2026 级本科生。我正在学习 C/C++、Python、工科数学分析和线性代数，课余自学 <b>AI 安全</b>，也对<b>具身智能</b>感兴趣。',
-      '我借助 AI 工具独立开发并运营了覆盖三个校区的华附校园论坛，也和伙伴共同发起了论文阅读工具 ArxivDigest-Pro。运营论坛时，我需要决定谁能看到一条帖子、谁有权修改它。这让我想到智能体的权限问题。如果用户只说“帮我整理文件”时，智能体该如何判断哪些操作需要先征得同意？',
-      '我正在复现 PEGA 的部分实验，希望逐步探索智能体在数字环境和物理世界中如何安全地执行任务。长远来看，我计划攻读博士学位。欢迎邮件交流。'
+      '我是<b>李文潇</b>，北京邮电大学计算机学院 2026 级本科生。我的研究兴趣包括<b>大模型安全与对齐、可信智能体和具身智能安全</b>，尤其关注智能体在用户授权不明确或环境信息不完整时如何做出安全决策。',
+      '目前，我正在复现 PEGA 的部分实验，研究表征干预对大模型智能体行为的影响。我关注干预能否减少不安全操作，以及它是否会影响智能体完成正常任务的能力。',
+      '在工程实践方面，我开发并运营了覆盖三个校区的华附校园论坛，负责权限设计与系统运维，并与合作者共同发起了论文检索与阅读工具 ArxivDigest-Pro。未来我计划攻读博士学位，欢迎就相关研究与项目通过邮件交流。'
     ],
     en: [
-      'I’m <b>Wenxiao Li (xiaoxiaoLee)</b>, a first-year computer science student at BUPT (Class of 2030). I’m studying C/C++, Python, mathematical analysis for engineering and linear algebra, and exploring <b>AI safety</b> and <b>embodied intelligence</b>.',
-      'I built and run HSFZ BBS, a campus forum serving three campuses, with help from AI tools. I also co-created ArxivDigest-Pro, a tool for finding and reading papers. Running the forum meant deciding who could see or edit a post. I’m curious how permissions translate to AI agents. When asked to “organize my files,” which actions should an agent confirm with me first?',
-      'I’m reproducing selected PEGA experiments and hope to study how agents can act safely in digital and physical environments. I plan to pursue a PhD. Feel free to reach out by email.'
+      'I’m <b>Wenxiao Li</b>, an undergraduate in the School of Computer Science at Beijing University of Posts and Telecommunications (BUPT), Class of 2030. My interests include <b>LLM safety and alignment, trustworthy agents, and embodied AI safety</b>. I’m particularly interested in how agents make decisions when user permissions are ambiguous or observations are incomplete.',
+      'I’m reproducing selected experiments from PEGA to study how representation interventions affect the behavior of LLM agents. I’m interested in whether these interventions can reduce unsafe actions while preserving performance on legitimate tasks.',
+      'I developed and maintain HSFZ BBS, a forum serving three campuses, where I designed the access controls and manage day-to-day operations. I also co-founded ArxivDigest-Pro, a tool for finding and reading research papers. I plan to pursue a PhD and welcome email inquiries about research or collaboration.'
     ]
   },
 
@@ -104,6 +103,7 @@ const DATA = {
   /* ---------- 项目 ---------- */
   projects: [
     {
+      icon: "shield",
       name: { zh: "PEGA · 大模型智能体安全", en: "PEGA · LLM Agent Safety" },
       role: { zh: "部分实验复现（进行中）", en: "Partial reproduction (in progress)" },
       period: "2026.12 –",
@@ -119,6 +119,7 @@ const DATA = {
       }
     },
     {
+      icon: "paper",
       name: "ArxivDigest-Pro",
       role: { zh: "与 @Hawaii-xwy 共同发起并开发", en: "Co-creator and developer with @Hawaii-xwy" },
       note: { zh: "本地优先的论文发现与阅读工具 · Python / FastAPI / PWA", en: "Local-first paper discovery and reading tool · Python / FastAPI / PWA" },
@@ -137,6 +138,7 @@ const DATA = {
       }
     },
     {
+      icon: "chat",
       name: { zh: "华附校园论坛 HSFZ BBS", en: "HSFZ BBS · Campus Forum" },
       role: { zh: "独立开发 · 全栈（AI 辅助）", en: "Solo Developer · Full-stack (AI-assisted)" },
       links: [
@@ -164,6 +166,7 @@ const DATA = {
       }
     },
     {
+      icon: "desktop",
       name: { zh: "邮小伴 PostPal · 轻量化本地桌宠 Agent", en: "PostPal · Lightweight Local Desktop Agent" },
       role: { zh: "团队成员 · 测试与运营 + 核心开发", en: "Team Member · Testing &amp; Operations + Core Development" },
       period: "2026.10 – 2027.04",

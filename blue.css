@@ -1,0 +1,129 @@
+:root{--ink:#d6e2f5;--purple:#c4dcff;--accent:#94c3ff;--accent-soft:#6798cf;--page-bg:#050e20;--card-bg:var(--page-bg);--line:#233553;--tint:#102440;--muted:#a3b7d2}
+html{background:var(--page-bg)}
+body{margin:0 auto;padding:0 0 60px;width:88%;max-width:1100px;border:0;box-shadow:none;font-family:var(--sans);border-radius:0}
+body:before,.caret{display:none}
+.topnav{margin:0 calc(50% - 50vw);padding:13px max(6vw,calc(50vw - 550px));background:#050e20ba;border-color:#ffffff18;backdrop-filter:blur(18px)}
+.topnav a,.icon-btn,.lang-switch button{color:#daeaff}
+.topnav a.active,.icon-btn,.lang-switch,.tag,.proj-link{background:#102443;border-color:#304669}
+.lang-switch button[aria-pressed=true],.proj-link:hover,.tag:hover,.ri-num{background:#28558e}
+.hero-card{margin:-80px calc(50% - 50vw) 0;padding:140px max(6vw,calc(50vw - 550px)) 80px;display:flex;align-items:center;min-height:clamp(620px,84svh,950px);background:linear-gradient(transparent 72%,var(--page-bg)),linear-gradient(90deg,#02102ac9,transparent 73%),url(assets/dusk.jpg) 58% center/cover;border:0;border-radius:0;box-shadow:none}
+.hero-left{max-width:530px;text-shadow:0 2px 10px #00112e}
+.focus{font-size:14px;letter-spacing:.12em;color:#c7dfff;display:flex;align-items:center;gap:14px}
+.focus:before{content:"";width:36px;height:1px;background:#f6cebd;flex:none}
+h1,h2{font-family:var(--serif);font-weight:400;color:#f5f9ff}
+h1{font-size:clamp(46px,5.4vw,80px);margin:20px 0}
+h1 small{font-size:.39em;margin-left:18px;font-style:italic;color:#c6dcfc}
+.hero-meta,.hero-card h3,.social-icon,.copyable{color:#dae9ff}
+.social-row{margin-top:22px}
+.social-icon{background:#091c3980;border:1px solid #ffffff45;border-radius:30px;padding:7px 16px}
+h2{display:flex;align-items:center;gap:20px;font-size:28px;border:none;padding:0;margin:42px 0 24px}
+h2:after{content:"";height:1px;flex:1;background:var(--line)}
+.bio-box{display:flow-root;padding:0;background:none;border:none;box-shadow:none}
+.avatar{float:right;width:148px;height:148px;margin:0 0 20px 32px;border:2px solid #456388}
+@media(max-width:760px){
+.hero-card{background-position:center,center,74% center;background-image:linear-gradient(transparent 22%,#04112aca 50%,var(--page-bg)),none,url(assets/dusk.jpg);padding-top:32svh;padding-bottom:36px;min-height:90svh;align-items:flex-end}
+.hero-left{width:100%}
+.focus{font-size:12px;letter-spacing:.04em}
+h1{font-size:clamp(34px,10vw,52px)}
+.avatar{width:90px;height:90px;margin-left:16px}
+}
+@media(max-width:480px){.hero-card h3{font-size:clamp(14px,3.9vw,17px);text-wrap:balance}.social-row{gap:6px}.social-icon{padding:7px 10px;font-size:12px}.social-icon svg{width:16px;height:16px}}
+
+/* Frame the original photograph around the face and the horizon. */
+.portrait {
+  float:right; width:144px; aspect-ratio:1; margin:0 0 18px 30px;
+  overflow:hidden; border-radius:20px; border:1px solid #385475;
+}
+.portrait .avatar {
+  display:block; float:none; margin:0; width:100%; height:100%;
+  border:0; border-radius:0; box-shadow:none; background:var(--tint);
+  transform:scale(2.05); transform-origin:40% 65%;
+  filter:brightness(1.22);
+}
+.logo-badge,.ri-num,.tag,.proj-link {
+  background:#102744; color:#bedaff;
+  border:1px solid #294563; box-shadow:none;
+}
+.proj-link { border-bottom-color:#294563 !important }
+@media(max-width:760px){
+  .portrait{width:96px;margin:0 0 12px 16px;border-radius:14px}
+}
+
+main section[id]{scroll-margin-top:76px}
+@media(max-width:480px){h2{font-size:clamp(19px,5.6vw,24px);gap:10px}}
+.hero-card{position:relative;isolation:isolate;overflow:hidden}
+.dusk-scene{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.dusk-scene canvas{position:absolute;max-width:none}
+.hero-card.live:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 72%,var(--page-bg)),linear-gradient(90deg,#02102ac9,transparent 73%)}
+@media(max-width:760px){
+  .hero-card.live:before{background:linear-gradient(transparent 30%,#04112a66 52%,#04112aa8 78%,var(--page-bg)),linear-gradient(90deg,#04112a70,transparent)}
+}
+.motion{position:absolute;bottom:6%;right:6%;width:40px;height:40px;border-radius:50%;border:1px solid #ccdeff60;background:#03132988;color:white;cursor:pointer;display:grid;place-items:center}
+.motion:hover{background:#234675}
+.motion svg{width:16px;fill:currentColor}
+@media print{.motion,.dusk-scene{display:none}}
+.hero-card.live{background-image:url(assets/dusk.jpg);background-position:58% center;background-size:cover}
+@media(max-width:760px){.hero-card.live{background-position:74% center}}
+
+/* The lower page carries the horizon colours into the reading area. */
+body{padding-bottom:0}
+main section[id]{margin-top:68px;overflow-wrap:anywhere}
+h2{margin:0 0 28px}
+h2:after{background:linear-gradient(90deg,#466488,transparent)}
+.bio-box{line-height:1.95;color:#c8d7ed}
+.bio-box b,.news-text b{color:#f3f7ff}
+.ri-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ri{
+  --crest:#dce5f0;
+  display:block;position:relative;overflow:hidden;border:1px solid #233f61;
+  padding:100px 24px 26px;border-radius:16px;
+  background:linear-gradient(160deg,#12365e,#0a182f 66%);
+  transition:border-color .25s;
+}
+.ri:nth-child(2){background:linear-gradient(160deg,#253852,#0a182f 66%)}
+.ri:nth-child(3){background:linear-gradient(160deg,#182e58,#0a182f 66%)}
+.ri:hover{border-color:var(--crest)}
+.waves{position:absolute;inset:0 0 auto;width:100%;height:100px;color:var(--crest)}
+.ri-num{position:absolute;top:17px;left:24px;width:auto;height:auto;background:none;border:0;font:14px var(--mono);letter-spacing:.1em;color:white;text-shadow:0 1px 5px #041023}
+.ri h3{font:600 19px/1.45 var(--sans);margin-bottom:10px;color:#f0f6ff}
+.ri p{font-size:15px;line-height:1.85;color:#b6c8e2}
+.news-list{margin-left:6px;border-left:1px solid #345273}
+.news-list li{position:relative;padding:10px 0 10px 26px}
+.news-list li:before{content:"";position:absolute;top:1.28em;left:-4px;width:7px;height:7px;border-radius:50%;background:#83b4eb;box-shadow:0 0 0 4px #0a1b34}
+.news-list li:first-child:before{background:#ffd3b7;box-shadow:0 0 12px #ffbc82}
+#education .entry{align-items:center;padding:18px 0}
+#education .logo-badge{font:italic 21px var(--serif);border:0;border-radius:3px;color:#e0efff;background:linear-gradient(105deg,#153356,transparent)}
+#projects .entry{grid-template-columns:48px minmax(0,1fr);padding:26px;gap:22px;margin:16px 0;border:1px solid #1c3352;border-radius:14px;background:linear-gradient(112deg,#0c203c,#08162b 60%)}
+#projects .entry:hover{border-color:#456992}
+.project-mark{width:48px;height:48px;display:grid;place-items:center;color:#aad6ff;border-radius:14px;background:#153458}
+#projects .org{font-size:1.15em;color:#f1f6ff}
+#projects .role{color:#adc5e5;font-size:.9em}
+#projects li{color:#bdcee5;line-height:1.85}
+#projects .proj-stats{background:transparent;padding:6px 0;border:0}
+#projects .ps b{font-size:18px;color:#ffcfb6}
+.award-prize{background:#292430;color:#ffd3b7;border-color:#60433f}
+.footer{margin:54px 0 0;padding:24px 0 36px;border-top:1px solid var(--line);color:var(--muted)}
+/* Register the feathered aircraft detail with the 1860 x 846 sky. */
+.airliner{
+  position:absolute;left:70.43%;top:24.72%;width:8.60%;height:17.04%;
+  background:url(assets/airliner.jpg) center/100% 100%;
+  mask-image:radial-gradient(ellipse closest-side,#000 52%,transparent 96%);
+}
+@media(max-width:900px){
+  .ri-list{grid-template-columns:1fr}
+  .ri{padding:24px 22px}
+  .waves{width:45%;left:auto;right:-5%;height:62px;opacity:.72}
+  .ri-num{position:static;justify-content:start;color:var(--crest);margin-bottom:17px}
+  main section[id]{margin-top:46px}
+  #projects .entry{display:block;padding:18px}
+  .project-mark{float:right;margin:0 0 8px 8px;width:36px;height:36px;border-radius:10px}
+  .project-mark svg{width:21px}
+  #projects .entry-head{display:block}
+  #projects .role,#projects .year-tag{display:block;margin-top:5px}
+  .news-list li{grid-template-columns:1fr;gap:3px;padding:8px 0 8px 19px}
+  .news-list li:before{top:17px}
+}
+#skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));column-gap:24px;row-gap:8px}
+#skills h2{grid-column:1/-1}
+.skill-row{padding-left:16px;border-left:2px solid #335882}
+.skill-row h3{margin-bottom:12px;color:#d7e8ff}

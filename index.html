@@ -537,7 +537,8 @@ ul.bullets li::marker { color: var(--accent-soft); }
   a { color: var(--purple); }
   .footer { font-size: 9pt; }
 }
-</style>
+@media print{.waves,.project-mark{display:none}#projects .entry{display:block}}</style>
+<link rel="stylesheet" href="blue.css" media="screen">
 </head>
 
 <body>
@@ -564,6 +565,7 @@ ul.bullets li::marker { color: var(--accent-soft); }
 
 <main id="app"></main>
 
+<script src="dusk.js"></script>
 <script src="content.js"></script>
 <script>
 (function () {
@@ -668,16 +670,12 @@ ul.bullets li::marker { color: var(--accent-soft); }
 
     return '<section class="hero-card reveal">' +
       '<div class="hero-left">' +
-        '<h1><span id="typed"></span><span class="caret" aria-hidden="true"></span></h1>' +
-        '<h3>' + t(DATA.heroSub) + '</h3>' +
+        '<div class="focus">' + t(DATA.heroBadge) + '</div>' +
+        '<h1><span id="typed"></span><span class="caret" aria-hidden="true"></span><small>' + (lang==='zh'?DATA.nameEn:DATA.name.zh) + '</small></h1>' +
+        '<h3>' + t(DATA.heroSub).replace('🎓 ', '') + '</h3>' +
         '<p class="hero-meta">' + t(DATA.heroAffil) + '</p>' +
         '<p class="hero-meta" style="margin-bottom:6px;">' + contactHTML() + '</p>' +
         '<div class="social-row">' + socials + '</div>' +
-      '</div>' +
-      '<div class="hero-right">' +
-        '<img class="avatar" src="assets/avatar.jpg?v=2" width="196" height="196" loading="eager" decoding="async" alt="' + esc(t(DATA.name)) +
-          '" onerror="this.onerror=null;this.src=\'assets/avatar.svg\'">' +
-        '<div class="hero-badge">' + t(DATA.heroBadge) + '</div>' +
       '</div>' +
     '</section>';
   }
@@ -712,13 +710,17 @@ ul.bullets li::marker { color: var(--accent-soft); }
   function bioHTML() {
     var ps = list(DATA.bio).map(function (p) { return "<p>" + p + "</p>"; }).join("");
     return sectionOpen("biography", UI[lang].section.biography) +
-      '<div class="bio-box">' + ps + '</div></section>';
+      '<div class="bio-box">' +
+        '<span class="portrait"><img class="avatar" src="assets/coast.jpg" width="196" height="196" loading="eager" decoding="async" alt="' + esc(t(DATA.name)) +
+          '" onerror="this.onerror=null;this.src=\'assets/avatar.svg\'"></span>' +
+        ps + '</div></section>';
   }
 
   function researchHTML() {
     var items = (DATA.research || []).map(function (r, i) {
       var n = (i + 1 < 10 ? "0" : "") + (i + 1);
       return '<div class="ri">' +
+        '<canvas class="waves" width="720" height="224" aria-hidden="true"></canvas>' +
         '<div class="ri-num">' + n + '</div>' +
         '<div><h3>' + t(r.title) + '</h3><p>' + t(r.desc) + '</p></div>' +
       '</div>';
@@ -781,6 +783,16 @@ ul.bullets li::marker { color: var(--accent-soft); }
     return sectionOpen("publications", UI[lang].section.publications) + rows + '</section>';
   }
 
+  function projectMark(icon) {
+    var paths = {
+      shield: 'M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6',
+      paper: 'M5 2h10l4 4v16H5Z M14 2v5h5 M8 11h8M8 15h8M8 19h5',
+      chat: 'M6 4h12q4 0 4 4v7q0 4-4 4h-7l-6 3v-3q-3 0-3-4V8q0-4 4-4Z M7 10h10 M7 14h6',
+      desktop: 'M4 3h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V5q0-2 2-2Z M12 17v4M7 21h10M8 8l2 2-2 2M13 12h3'
+    };
+    return '<div class="project-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="' + (paths[icon] || paths.paper) + '"/></svg></div>';
+  }
+
   function projectsHTML() {
     var rows = (DATA.projects || []).map(function (p) {
       var bullets = list(p.bullets).map(function (b) { return "<li>" + b + "</li>"; }).join("");
@@ -796,7 +808,7 @@ ul.bullets li::marker { color: var(--accent-soft); }
           }).join("") + '</div>'
         : "";
       return '<div class="entry">' +
-        '<div><div class="logo-badge lb-default" style="height:46px;"><span>PROJECT</span></div></div>' +
+        projectMark(p.icon) +
         '<div>' +
           '<div class="entry-head"><span class="org">' + t(p.name) + '</span>' +
             '<span class="role">— ' + t(p.role) + '</span>' +
@@ -837,7 +849,7 @@ ul.bullets li::marker { color: var(--accent-soft); }
   function typeTitle() {
     var node = document.getElementById("typed");
     if (!node) return;
-    var text = t(DATA.name) + (lang === "zh" && DATA.nameEn ? " (" + DATA.nameEn + ")" : "");
+    var text = t(DATA.name);
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
     if (reduce) { node.textContent = text; return; }
@@ -881,6 +893,7 @@ ul.bullets li::marker { color: var(--accent-soft); }
     if (has(DATA.skills))             parts.push(skillsHTML());
     parts.push(footerHTML());
     app.innerHTML = parts.join("");
+    window.startDusk(app.querySelector(".hero-card"), lang);
 
     // 没有内容的板块，导航里也隐藏对应链接
     var sectionKeys = { biography: "biography", research: "research", news: "news", education: "education",
@@ -988,7 +1001,7 @@ ul.bullets li::marker { color: var(--accent-soft); }
   window.addEventListener("beforeprint", function () {
     if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
     var node = document.getElementById("typed");
-    if (node) node.textContent = t(DATA.name) + (lang === "zh" && DATA.nameEn ? " (" + DATA.nameEn + ")" : "");
+    if (node) node.textContent = t(DATA.name);
     revealAll();
   });
 
