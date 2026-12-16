@@ -537,8 +537,8 @@ ul.bullets li::marker { color: var(--accent-soft); }
   a { color: var(--purple); }
   .footer { font-size: 9pt; }
 }
-@media print{.waves,.project-mark{display:none}#projects .entry{display:block}}</style>
-<link rel="stylesheet" href="blue.css" media="screen">
+@media print{.project-mark{display:none}#projects .entry{display:block}}</style>
+<link rel="stylesheet" href="blue.css?v=2" media="screen">
 </head>
 
 <body>
@@ -565,7 +565,7 @@ ul.bullets li::marker { color: var(--accent-soft); }
 
 <main id="app"></main>
 
-<script src="dusk.js"></script>
+<script src="dusk.js?v=2"></script>
 <script src="content.js"></script>
 <script>
 (function () {
@@ -720,7 +720,6 @@ ul.bullets li::marker { color: var(--accent-soft); }
     var items = (DATA.research || []).map(function (r, i) {
       var n = (i + 1 < 10 ? "0" : "") + (i + 1);
       return '<div class="ri">' +
-        '<canvas class="waves" width="720" height="224" aria-hidden="true"></canvas>' +
         '<div class="ri-num">' + n + '</div>' +
         '<div><h3>' + t(r.title) + '</h3><p>' + t(r.desc) + '</p></div>' +
       '</div>';

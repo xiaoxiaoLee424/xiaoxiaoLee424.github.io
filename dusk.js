@@ -114,29 +114,6 @@
     return canvas.getContext('2d');
   }
 
-  function silverWaves(canvas,index) {
-    const ctx=canvas.getContext('2d');
-    ctx.scale(2,2);
-    const silver=ctx.createLinearGradient(0,0,360,0);
-    ['#8c9db5','#f8fbff','#adbed1','#ffffff','#98abbe'].forEach((v,i)=>silver.addColorStop(i/4,v));
-    ctx.strokeStyle=silver;
-    return t=>{
-      ctx.clearRect(0,0,360,112);
-      for(let j=0;j<17;j++){
-        ctx.beginPath();
-        ctx.lineWidth=j===0?1.5:.85;
-        ctx.globalAlpha=.55+.28*Math.cos(j*.39-t*.63);
-        for(let x=0;x<=360;x+=3){
-          const u=(index*360+x)*.016;
-          const y=48+j*1.45+17*Math.sin(u-t*.48+j*.105)
-            +8*Math.sin(u*1.62+t*.32-j*.083)+4*Math.cos(u*.58+t*.58);
-          ctx.lineTo(x,y);
-        }
-        ctx.stroke();
-      }
-    };
-  }
-
   window.startDusk = async (hero, lang) => {
     dispose?.();
     try { await image.decode(); } catch { return; }
@@ -177,16 +154,12 @@
     const button=document.createElement('button');
     button.className='motion';
     hero.append(button);
-    const research=document.querySelector('.ri-list');
-    const waves=Array.from(document.querySelectorAll('.waves'),silverWaves);
-    let frame, last, visible=true, researchVisible=false;
-    waves.forEach(render=>render(time));
+    let frame, last, visible=true;
     function tick(now){
       if(now-last>=40){
         time+=Math.min(now-last,100)/1000;
         last=now;
         if(visible) draw(time);
-        if(researchVisible) waves.forEach(render=>render(time));
       }
       frame=requestAnimationFrame(tick);
     }
@@ -196,18 +169,14 @@
       button.setAttribute('aria-label',button.title);
       button.innerHTML='<svg viewBox="0 0 16 16"><path d="'+(paused?'M4 2L14 8 4 14Z':'M3 2h3v12H3zM10 2h3v12h-3z')+'"/></svg>';
       last=performance.now();
-      if(!paused && (visible || researchVisible) && !document.hidden) frame=requestAnimationFrame(tick);
+      if(!paused && visible && !document.hidden) frame=requestAnimationFrame(tick);
     }
     button.onclick=()=>{paused=!paused;sync()};
     const preference=()=>{paused=reduced.matches;sync()};
-    const observer=new IntersectionObserver(entries=>{
-      for(const entry of entries){
-        if(entry.target===hero) visible=entry.isIntersecting;
-        if(entry.target===research) researchVisible=entry.isIntersecting;
-      }
+    const observer=new IntersectionObserver(([entry])=>{
+      visible=entry.isIntersecting;
       sync();
     });
-    if(research) observer.observe(research);
     observer.observe(hero);
     reduced.addEventListener('change',preference);
     document.addEventListener('visibilitychange',sync);
