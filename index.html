@@ -821,7 +821,7 @@ ul.bullets li::marker { color: var(--accent-soft); }
 
   function skillsHTML() {
     var rows = (DATA.skills || []).map(function (s) {
-      var tags = (s.items || []).map(function (i) { return '<span class="tag">' + i + '</span>'; }).join("");
+      var tags = (s.items || []).map(function (i) { return '<span class="tag">' + t(i) + '</span>'; }).join("");
       return '<div class="skill-row"><h3>' + t(s.group) + '</h3><div class="tags">' + tags + '</div></div>';
     }).join("");
     return sectionOpen("skills", UI[lang].section.skills) + rows + '</section>';

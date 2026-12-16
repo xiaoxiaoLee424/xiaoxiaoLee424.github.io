@@ -12,8 +12,8 @@ const DATA = {
   name:        { zh: "李文潇", en: "xiaoxiaoLee" },
   nameEn:      "xiaoxiaoLee",                  // 中文界面时显示成「李文潇 (xiaoxiaoLee)」
   title:       { zh: "李文潇 (xiaoxiaoLee) @ 北京邮电大学", en: "xiaoxiaoLee @ BUPT" },
-  description: { zh: "李文潇（xiaoxiaoLee）的个人主页 —— 北京邮电大学计算机学院，关注可信 AI 与大模型安全对齐",
-                 en: "xiaoxiaoLee (李文潇) — Undergraduate in Computer Science at BUPT, focused on trustworthy AI, LLM safety and alignment." },
+  description: { zh: "李文潇（xiaoxiaoLee）的个人主页 —— 北京邮电大学计算机学院，关注人工智能安全与具身智能",
+                 en: "xiaoxiaoLee (李文潇) — Undergraduate in Computer Science at BUPT, interested in AI safety and embodied intelligence." },
 
   heroSub: {
     zh: '🎓 北京邮电大学 · <span class="purple">计算机学院 · 计算机专业</span> 本科生',
@@ -25,8 +25,8 @@ const DATA = {
   },
 
   /* ---------- 联系方式 ---------- */
-  email: "xxlee424@bupt.edu.cn",
-  emailDisplay: { zh: "xxlee424 [at] bupt.edu.cn", en: "xxlee424 [at] bupt.edu.cn" },
+  email: "xxlee0424@gmail.com",
+  emailDisplay: { zh: "xxlee0424@gmail.com", en: "xxlee0424@gmail.com" },
   wechat: "xiaoxiaolee424",
 
   /* 社交链接：icon 可选 github / gmail / x / instagram / scholar / link */
@@ -36,51 +36,41 @@ const DATA = {
     { icon: "link",   label: { zh: "华附论坛", en: "HSFZ BBS" }, url: "https://bbs.hsfz-bbs.cn" }
   ],
 
-  heroBadge: { zh: "可信 AI · 大模型安全 · 对齐", en: "Trustworthy AI · LLM Safety · Alignment" },
+  heroBadge: { zh: "大模型安全 · 可信智能体 · 具身智能", en: "LLM Safety · Trustworthy Agents · Embodied Intelligence" },
 
   /* ---------- 个人简介 ---------- */
   bio: {
     zh: [
-      '我是 <span class="purple"><b>李文潇</b></span>，<span class="purple"><b>北京邮电大学计算机学院</b></span> 2026 级本科生。目前主修 C / C++、Python 与数学基础课（数学分析、线性代数），同时在自学人工智能安全。',
-      '2026 年 10 月，我借助 AI 工具独立开发并上线了 <span class="purple"><b>华附校园论坛（HSFZ BBS）</b></span>，从需求、实现到部署运维均由我完成，目前已有近 400 名同学在三个校区注册使用。运营过程中，我处理过内容审核、可见范围与权限这类问题，也修过几次安全漏洞。',
-      '随着大模型在社会各个层面的快速更迭，安全问题会越来越突出，这也是我把研究方向定在<span class="purple"><b>可信 AI 与大模型安全对齐</b></span>的原因。我希望自己做的研究能够回答「模型是否安全、以及为什么」，未来计划继续攻读博士学位，在这一方向做长期研究。',
-      '<i class="purple">欢迎邮件交流。</i>'
+      '我是 <b>李文潇</b>，北京邮电大学计算机学院 2026 级本科生。我正在学习 C/C++、Python、工科数学分析和线性代数，课余自学 <b>AI 安全</b>，也对<b>具身智能</b>感兴趣。',
+      '我借助 AI 工具独立开发并运营了覆盖三个校区的华附校园论坛，也和伙伴共同发起了论文阅读工具 ArxivDigest-Pro。运营论坛时，我需要决定谁能看到一条帖子、谁有权修改它。这让我想到智能体的权限问题。如果用户只说“帮我整理文件”时，智能体该如何判断哪些操作需要先征得同意？',
+      '我正在复现 PEGA 的部分实验，希望逐步探索智能体在数字环境和物理世界中如何安全地执行任务。长远来看，我计划攻读博士学位。欢迎邮件交流。'
     ],
     en: [
-      'I am <span class="purple"><b>Wenxiao Li (xiaoxiaoLee)</b></span>, an undergraduate at the <span class="purple"><b>School of Computer Science, BUPT</b></span> (class of 2026). My coursework covers C / C++, Python and the maths foundations — mathematical analysis and linear algebra — and I am teaching myself AI safety on the side.',
-      'In October 2026 I built and launched <span class="purple"><b>HSFZ BBS</b></span>, a campus forum, working independently with AI tools from requirements through implementation, deployment and operations. It now has close to 400 registered users across three campuses. Running it meant dealing with content moderation, visibility and permissions, and patching a few security holes.',
-      'As large models spread through society at an accelerating pace, safety problems will only become more pressing — which is why I have settled on <span class="purple"><b>trustworthy AI and LLM safety &amp; alignment</b></span>. I want to work on whether a model is actually safe, and why, and I plan to continue with a PhD in this direction.',
-      '<i class="purple">Feel free to reach out by email.</i>'
+      'I’m <b>Wenxiao Li (xiaoxiaoLee)</b>, a first-year computer science student at BUPT (Class of 2030). I’m studying C/C++, Python, mathematical analysis for engineering and linear algebra, and exploring <b>AI safety</b> and <b>embodied intelligence</b>.',
+      'I built and run HSFZ BBS, a campus forum serving three campuses, with help from AI tools. I also co-created ArxivDigest-Pro, a tool for finding and reading papers. Running the forum meant deciding who could see or edit a post. I’m curious how permissions translate to AI agents. When asked to “organize my files,” which actions should an agent confirm with me first?',
+      'I’m reproducing selected PEGA experiments and hope to study how agents can act safely in digital and physical environments. I plan to pursue a PhD. Feel free to reach out by email.'
     ]
   },
 
   /* ---------- 研究兴趣 ---------- */
   research: [
     {
-      title: { zh: "可信人工智能 Trustworthy AI", en: "Trustworthy AI" },
-      desc: {
-        zh: "模型在真实场景里是否鲁棒、可解释、可控 —— 涵盖鲁棒性、隐私、公平与安全等维度，是我理解这个领域的底座。",
-        en: "Whether models stay robust, interpretable and controllable in the real world — robustness, privacy, fairness and safety. This is the base layer of how I understand the field."
-      }
+      title: { zh: "大模型安全与对齐", en: "LLM Safety &amp; Alignment" },
+      desc: { zh: "同一个请求换种说法，模型的安全判断会改变吗？我想通过对照实验，同时衡量模型漏判风险和误拒正常请求的频率。", en: "Does rephrasing a request change a model’s safety judgment? I’d like to measure both missed risks and unnecessary refusals using paired prompts." }
     },
     {
-      title: { zh: "大模型安全与对齐 LLM Safety &amp; Alignment", en: "LLM Safety &amp; Alignment" },
-      desc: {
-        zh: "让大语言模型的行为符合人类意图与价值：越狱与防御、对齐训练、安全评测基准。也是我最想深入的方向。",
-        en: "Making LLM behaviour follow human intent and values: jailbreaks and defences, alignment training, safety benchmarks. The direction I most want to go deep into."
-      }
+      title: { zh: "可信智能体", en: "Trustworthy Agents" },
+      desc: { zh: "当智能体调用工具时，如何判断它是否超出了用户授权？我尤其关注多步任务中的权限边界和人工确认。", en: "How can we tell when a tool-using agent exceeds its permissions? I’m interested in when agents should ask for confirmation during multi-step tasks." }
     },
     {
-      title: { zh: "评测与红队测试 Evaluation &amp; Red-teaming", en: "Evaluation &amp; Red-teaming" },
-      desc: {
-        zh: "用可复现的基准和攻击方法量化模型的安全边界 —— 我相信能被测量的风险，才谈得上被改进。",
-        en: "Quantifying a model's safety boundary with reproducible benchmarks and attack methods — a risk you can measure is a risk you can improve."
-      }
+      title: { zh: "具身智能与安全", en: "Embodied AI Safety" },
+      desc: { zh: "当视野受遮挡或物体位置发生变化时，机器人何时应该暂停并重新观察？我想在仿真环境中研究这类决策。", en: "When an object moves or the camera view is obstructed, when should a robot pause and look again? I’d like to study these decisions in simulation." }
     }
   ],
 
   /* ---------- 动态 News ---------- */
   news: [
+    { date: "2026.12", zh: '与 @Hawaii-xwy 共同发起并开发 <a href="https://github.com/xiaoxiaoLee424/ArxivDigest-Pro" target="_blank" rel="noopener noreferrer"><b>ArxivDigest-Pro</b></a>，按研究兴趣筛选新论文，并在手机和电脑间同步阅读清单与笔记。', en: 'Co-created <a href="https://github.com/xiaoxiaoLee424/ArxivDigest-Pro" target="_blank" rel="noopener noreferrer"><b>ArxivDigest-Pro</b></a> with @Hawaii-xwy to filter new papers by research interest and sync reading lists and notes across phones and computers.' },
     { date: "2026.11", zh: '参与大学生创新创业训练计划（<b>雏雁计划</b>）项目 <b>「邮小伴 PostPal」</b> 立项，项目周期 2026.10 – 2027.04。', en: 'Project <b>PostPal</b> approved under BUPT\'s undergraduate innovation program (Chuyan Program), 2026.10 – 2027.04.' },
     { date: "2026.10", zh: '参加北京邮电大学 <b>程序设计大赛</b>，进入决赛。', en: 'Advanced to the finals of the <b>BUPT Programming Contest</b>.' },
     { date: "2026.10", zh: '借助 AI 工具独立开发并上线 <b>华附校园论坛（HSFZ BBS）</b>，目前在三个校区运行中。', en: 'Built and launched <b>HSFZ BBS</b> on my own with AI tools — now close to 400 registered users across three campuses.' },
@@ -106,6 +96,39 @@ const DATA = {
 
   /* ---------- 项目 ---------- */
   projects: [
+    {
+      name: { zh: "PEGA · 大模型智能体安全", en: "PEGA · LLM Agent Safety" },
+      role: { zh: "部分实验复现（进行中）", en: "Partial reproduction (in progress)" },
+      period: "2026.12 –",
+      bullets: {
+        zh: [
+          "在 8 GB 显存的笔记本上，使用 4 位量化的 Llama-3.1-8B-Instruct 和 LoRA 完成 150 步训练，探索表征干预对智能体响应的影响。",
+          "在 AgentDojo 的 26 对混合评测样本中，干预前后有 24 对输出不同。下一步希望区分措辞变化、有效防御和误拒正常任务。"
+        ],
+        en: [
+          "Ran 150 training steps with LoRA on a 4-bit Llama-3.1-8B-Instruct model using an 8 GB laptop GPU to study how representation interventions affect agent responses.",
+          "Outputs differed in 24 of 26 paired comparisons on a mixed AgentDojo sample. I plan to distinguish wording changes from successful defenses and unnecessary refusals."
+        ]
+      }
+    },
+    {
+      name: "ArxivDigest-Pro",
+      role: { zh: "与 @Hawaii-xwy 共同发起并开发", en: "Co-creator and developer with @Hawaii-xwy" },
+      note: { zh: "本地优先的论文发现与阅读工具 · Python / FastAPI / PWA", en: "Local-first paper discovery and reading tool · Python / FastAPI / PWA" },
+      links: [{ url: "https://github.com/xiaoxiaoLee424/ArxivDigest-Pro", text: "GitHub · ArxivDigest-Pro" }],
+      bullets: {
+        zh: [
+          "汇集 arXiv 和 Hugging Face 的新论文，根据研究兴趣分两轮筛选，生成每日精读清单，并记录未入选的论文。",
+          "在手机上标记想读的论文，回到电脑后继续阅读。两端同步待精读清单、收藏和笔记。",
+          "支持用中英文描述研究想法，在 arXiv 和 Semantic Scholar 中检索相近工作，还可从论文生成学术海报和解说视频。"
+        ],
+        en: [
+          "Aggregates papers from arXiv and Hugging Face, filters them in two stages by research interest, and produces a daily shortlist and a log of excluded papers.",
+          "Syncs reading queues, bookmarks and notes so readers can shortlist papers on a phone and continue on a computer.",
+          "Finds related work on arXiv and Semantic Scholar from an idea written in English or Chinese. It can also turn papers into posters and narrated videos."
+        ]
+      }
+    },
     {
       name: { zh: "华附校园论坛 HSFZ BBS", en: "HSFZ BBS · Campus Forum" },
       role: { zh: "独立开发 · 全栈（AI 辅助）", en: "Solo Developer · Full-stack (AI-assisted)" },
@@ -163,15 +186,14 @@ const DATA = {
   skills: [
     { group: { zh: "编程语言", en: "Languages" },
       items: ["C", "C++", "Python"] },
-    { group: { zh: "在学", en: "Learning" },
-      items: ["TypeScript", "JavaScript", "SQL", "React", "Next.js", "Node.js", "SQLite", "Tailwind CSS"] },
-    { group: { zh: "项目相关（在学）", en: "Project Stack (Learning)" },
-      items: ["Ollama", "Qwen2.5 (quantized)", "ChromaDB", "Prompt Engineering"] },
+    { group: { zh: "数学基础", en: "Mathematics" },
+      items: [{ zh: "工科数学分析（在修）", en: "Mathematical Analysis for Engineering (in progress)" },
+              { zh: "线性代数（在修）", en: "Linear Algebra (in progress)" }] },
     { group: { zh: "工具与环境", en: "Tools" },
       items: ["Git / GitHub", "VS Code"] }
   ],
 
   /* ---------- 页脚 ---------- */
   footer: { zh: "© 2026 李文潇 · 纯静态页面", en: "© 2026 xiaoxiaoLee · Static site" },
-  lastUpdated: "2026-11-10"
+  lastUpdated: "2026-12-16"
 };
