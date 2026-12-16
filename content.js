@@ -85,6 +85,13 @@ const DATA = {
       period: "2026.09 – 2030.06",
       note: { zh: "北京 · 2026 级", en: "Beijing · Class of 2030" },
       detail: { zh: "", en: "" }
+    },
+    {
+      badge: "HSFZ",
+      title: { zh: "华南师范大学附属中学", en: "The Affiliated High School of South China Normal University" },
+      period: "2020.09 – 2026.06",
+      note: { zh: "广州 · 2026 届", en: "Guangzhou · Class of 2026" },
+      detail: { zh: "", en: "" }
     }
   ],
 
